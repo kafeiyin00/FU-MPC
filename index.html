@@ -6,78 +6,146 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FU-MPC: Frontier- and Uncertainty-Aware Model Predictive Control for Efficient and Accurate UAV Exploration with Motorized LiDAR</title>
   <link href="./fumpc/style.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <script type="text/javascript" src="./fumpc/jquery.mlens-1.0.min.js"></script>
   <script type="text/javascript" src="./fumpc/jquery.js"></script>
   <style>
+    /* ── Design Tokens (Light Theme) ── */
+    :root {
+      --bg:          #eef2f8;
+      --card:        #ffffff;
+      --border:      rgba(30, 90, 190, 0.1);
+      --border-soft: rgba(30, 90, 190, 0.08);
+      --accent:      #0068d6;
+      --accent2:     #5a40cc;
+      --text-h:      #0c1a30;
+      --text-p:      #3d567a;
+      --text-muted:  #7a95b4;
+      --card-shadow: 0 1px 3px rgba(20,60,120,0.07), 0 8px 32px rgba(20,60,120,0.09);
+    }
+
+    /* ── Base overrides ── */
+    body {
+      background: linear-gradient(160deg, #dde8f8 0%, #eef2f8 40%, #f0edf8 100%) !important;
+      font-family: 'Inter', 'Google Sans', 'Open Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    .content {
+      background: var(--card) !important;
+      box-shadow: var(--card-shadow) !important;
+      border-radius: 16px !important;
+      margin: 20px auto !important;
+      border: 1px solid var(--border);
+    }
+
+    h1, h2, h3 {
+      color: var(--text-h) !important;
+      font-weight: 700;
+    }
+
+    p { color: var(--text-p); }
+
+    strong { color: var(--text-h) !important; }
+
+    a, a:visited { color: var(--accent); }
+
+    #authors { color: var(--text-p); }
+    #authors a { color: var(--text-p); }
+    #authors .institution a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    /* ── Divider ── */
     .divider_horizontal {
-      border-top: 2px dashed #737373;
+      border: none;
+      border-top: 1px solid rgba(30, 90, 190, 0.12);
       display: block;
       width: 100%;
-      margin: 24px 0;
+      margin: 28px 0;
     }
 
+    /* ── Paper title — gradient text ── */
     .paper-title {
-      line-height: 1.25;
+      line-height: 1.32;
       margin-bottom: 18px;
+      background: linear-gradient(100deg, #0c1a30 0%, #0068d6 55%, #5a40cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
+    /* ── Abstract ── */
     .abstract-box {
       text-align: justify;
-      font-size: 16px;
-      line-height: 1.8;
-      color: #444;
-      background: #f8f9fa;
-      padding: 25px;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--text-p);
+      background: #f0f6ff;
+      padding: 24px 28px;
       border-radius: 10px;
-      border-left: 4px solid #667eea;
+      border-left: 3px solid var(--accent);
     }
 
+    .abstract-box p { color: var(--text-p); }
+
+    /* ── Feature grid ── */
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 16px;
       margin: 20px 0;
     }
 
     .feature-card {
-      color: white;
-      padding: 20px;
-      border-radius: 8px;
+      padding: 22px;
+      border-radius: 10px;
       min-height: 150px;
+      border: 1px solid transparent;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(20,60,120,0.14);
     }
 
     .feature-card h4 {
-      color: white;
-      margin: 0 0 12px;
-      font-size: 19px;
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     .feature-card p {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.65;
       margin: 0;
-      color: white;
     }
 
+    /* ── Text panels ── */
     .text-panel {
-      background: #f8f9fa;
-      padding: 20px;
+      background: #f4f0ff;
+      padding: 18px 22px;
       border-radius: 8px;
       margin-bottom: 20px;
-      border-left: 4px solid #667eea;
+      border-left: 3px solid var(--accent2);
     }
 
     .text-panel p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: #555;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-p);
       margin: 0;
     }
 
+    /* ── Media grids ── */
     .media-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
+      gap: 14px;
       margin-bottom: 20px;
       align-items: start;
     }
@@ -88,15 +156,20 @@
       height: auto;
       object-fit: contain;
       max-height: 400px;
-      border-radius: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
     }
 
+    /* ── Caption ── */
     .caption {
       text-align: center;
-      font-size: 18px;
-      margin-top: 5px;
+      font-size: 13px;
+      margin-top: 7px;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
     }
 
+    /* ── Hardware ── */
     .hardware-stack {
       display: flex;
       flex-direction: column;
@@ -104,56 +177,222 @@
       margin-bottom: 20px;
     }
 
-    .hardware-figure {
-      width: 100%;
-    }
+    .hardware-figure { width: 100%; }
 
     .hardware-figure img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
     }
 
-    .platform-figure img {
-      width: 50%;
-      margin: 0 auto;
-    }
+    .platform-figure img { width: 50%; margin: 0 auto; }
 
     .hardware-figure video {
       display: block;
       width: 75%;
       height: auto;
       margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    /* ── Link buttons ── */
+    .link-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 24px 0 14px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.1);
+      text-decoration: none;
+    }
+
+    .link-btn-paper {
+      background: linear-gradient(135deg, #8b0000 0%, #c0392b 100%);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(179, 27, 27, 0.28);
+    }
+
+    .link-btn-video {
+      background: linear-gradient(135deg, #c00000 0%, #e52020 100%);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(200, 0, 0, 0.28);
+    }
+
+    /* ── Top Navbar ── */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 54px;
+      border-bottom: 1px solid rgba(30, 90, 190, 0.1);
+      box-shadow: 0 2px 16px rgba(20, 60, 120, 0.08);
+    }
+
+    .topnav-brand {
+      font-weight: 800;
+      font-size: 17px;
+      text-decoration: none;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #0068d6 0%, #5a40cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .topnav-brand:hover { filter: brightness(1.2); text-decoration: none; }
+
+    .topnav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown { position: relative; }
+
+    .dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: rgba(0, 104, 214, 0.06);
+      border: 1px solid rgba(0, 104, 214, 0.2);
       border-radius: 6px;
+      color: #3d6090;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+
+    .dropdown-toggle:hover {
+      background: rgba(0, 104, 214, 0.1);
+      color: #0068d6;
+      border-color: rgba(0, 104, 214, 0.4);
+    }
+
+    .dropdown-toggle svg { transition: transform 0.2s; }
+    .dropdown.open .dropdown-toggle svg:last-child { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 230px;
+      background: #ffffff;
+      border: 1px solid rgba(30, 90, 190, 0.12);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(20,60,120,0.14), 0 2px 8px rgba(20,60,120,0.06);
+      overflow: hidden;
+      z-index: 2000;
+    }
+
+    .dropdown.open .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu { display: block; }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      color: #3d567a;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-menu a:hover {
+      background: #f0f6ff;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .dropdown-menu a svg { flex-shrink: 0; }
+
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(30, 90, 190, 0.08);
+      margin: 3px 0;
+    }
+
+    .dropdown-label {
+      padding: 8px 16px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #7a95b4;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
     }
 
     @media (max-width: 1100px) {
-      .content {
-        width: auto;
-        margin: 18px;
-        padding: 22px;
-      }
+      .content { width: auto !important; margin: 14px auto !important; padding: 20px !important; }
     }
 
     @media (max-width: 720px) {
-      h1 {
-        font-size: 26px;
-      }
-
-      h2 {
-        font-size: 24px;
-      }
-
-      .feature-grid,
-      .media-grid {
-        grid-template-columns: 1fr;
-      }
+      h1 { font-size: 22px; }
+      h2 { font-size: 20px; }
+      .feature-grid, .media-grid { grid-template-columns: 1fr; }
+      .topnav { padding: 0 16px; }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="topnav">
+    <a class="topnav-brand" href="#">FU-MPC</a>
+    <div class="topnav-links">
+      <div class="dropdown" tabindex="0">
+        <button class="dropdown-toggle" onclick="this.parentElement.classList.toggle('open')" aria-haspopup="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Related Work
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <div class="dropdown-label">Related Projects</div>
+          <a href="https://github.com/kafeiyin00/ua-mpc" target="_blank" rel="noopener noreferrer" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            UA-MPC (GitHub)
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="https://kafeiyin00.github.io/AEOS/" target="_blank" rel="noopener noreferrer" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            AEOS (Project Page)
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
   <div class="content">
     <h1 class="paper-title"><strong>FU-MPC: Frontier- and Uncertainty-Aware Model Predictive Control for Efficient and Accurate UAV Exploration with Motorized LiDAR</strong></h1>
 
@@ -173,6 +412,19 @@
         <a><sup>3</sup> Southern University of Science and Technology, Shenzhen, China</a>
       </span>
     </p>
+
+    <div class="link-buttons">
+      <a class="link-btn link-btn-paper" href="https://arxiv.org/abs/2605.14920" target="_blank" rel="noopener noreferrer">
+        <!-- arXiv icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 3h17A1.5 1.5 0 0 1 22 4.5v15A1.5 1.5 0 0 1 20.5 21h-17A1.5 1.5 0 0 1 2 19.5v-15A1.5 1.5 0 0 1 3.5 3zm1 2v14h15V5h-15zm2.25 2.5h2l2.25 3.5 2.25-3.5h2L12 11.5l3.25 5H13l-2.5-4-2.5 4H5.75l3.25-5-2.25-4z"/></svg>
+        arXiv Paper
+      </a>
+      <a class="link-btn link-btn-video" href="https://www.youtube.com/watch?v=dZdGMQluJNI" target="_blank" rel="noopener noreferrer">
+        <!-- YouTube icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.54 3.6 12 3.6 12 3.6s-7.54 0-9.38.47A3.01 3.01 0 0 0 .5 6.2C0 8.05 0 12 0 12s0 3.95.5 5.8a3.01 3.01 0 0 0 2.12 2.13C4.46 20.4 12 20.4 12 20.4s7.54 0 9.38-.47a3.01 3.01 0 0 0 2.12-2.13C24 15.95 24 12 24 12s0-3.95-.5-5.8zM9.6 15.6V8.4l6.4 3.6-6.4 3.6z"/></svg>
+        YouTube Video
+      </a>
+    </div>
 
     <h3>
       <center>FU-MPC Overview</center>
@@ -201,19 +453,19 @@
   <div class="content">
     <h2>Key Features & Contributions</h2>
     <div class="feature-grid">
-      <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+      <div class="feature-card" style="background: linear-gradient(145deg, #e6f2ff 0%, #cce4ff 100%); border-top: 2px solid #0068d6; color: #0a2240;">
         <h4>Controllable Motorized LiDAR</h4>
         <p>Models LiDAR rotation as an active sensing control input, enabling the UAV to adapt its scanning behavior online instead of relying on fixed-pattern motion.</p>
       </div>
-      <div class="feature-card" style="background: linear-gradient(135deg, #ee91f9 0%, #f5576c 100%);">
+      <div class="feature-card" style="background: linear-gradient(145deg, #f2eeff 0%, #e2d4ff 100%); border-top: 2px solid #5a40cc; color: #1e0a50;">
         <h4>Frontier-Aware Exploration</h4>
         <p>Predicts future swept volume to estimate frontier gain, encouraging sensing actions that expand coverage efficiently in unknown environments.</p>
       </div>
-      <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+      <div class="feature-card" style="background: linear-gradient(145deg, #e8f4ff 0%, #d0e8ff 100%); border-top: 2px solid #1a78e8; color: #08204a;">
         <h4>Uncertainty-Aware SLAM</h4>
         <p>Uses local geometric constraints, Fisher information, and an A-optimality criterion to favor scan directions that support robust localization.</p>
       </div>
-      <div class="feature-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+      <div class="feature-card" style="background: linear-gradient(145deg, #e8faf4 0%, #ccf0e4 100%); border-top: 2px solid #00a878; color: #082a1e;">
         <h4>Real-Time MPC</h4>
         <p>Employs piecewise-linear utility surrogates for high-rate receding-horizon optimization under onboard computation and hardware limits.</p>
       </div>
@@ -293,6 +545,25 @@
     </div>
   </div>
 
+  <script>
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('.dropdown').forEach(function(d) {
+        if (!d.contains(e.target)) d.classList.remove('open');
+      });
+    });
+    // Toggle open class via button click (CSS :focus-within handles keyboard)
+    document.querySelectorAll('.dropdown-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var d = btn.parentElement;
+        var isOpen = d.classList.contains('open');
+        document.querySelectorAll('.dropdown').forEach(function(x){ x.classList.remove('open'); });
+        if (!isOpen) d.classList.add('open');
+      });
+    });
+    // Show menu when open class present
+  </script>
 </body>
 
 </html>
